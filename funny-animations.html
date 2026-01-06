@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Totally Serious Website</title>
+
+  <style>
+    body {
+      font-family: Comic Sans MS, cursive;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: yellow;
+      position: absolute;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 30px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>⚠️ Very Important Website ⚠️</h1>
+
+  <button id="runBtn">Catch Me!</button>
+
+  <script>
+    const button = document.getElementById("runBtn");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 100);
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+    }
+
+    button.addEventListener("mouseover", moveButton);
+
+    document.addEventListener("mousemove", e => {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.innerText = "😂";
+      emoji.style.left = e.pageX + "px";
+      emoji.style.top = e.pageY + "px";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 500);
+    });
+  </script>
+</body>
+</html>
